@@ -6,9 +6,8 @@ import cruz_del_sur.modelos.Usuario;
 import cruz_del_sur.utils.ConsolaUtils;
 import cruz_del_sur.vistas.detalles.Colores;
 
-/**
- * Servicio de autenticación: login y registro de usuarios.
- */
+
+//Servicio de autenticación: login y registro de usuarios.
 public class AuthService {
 
     private static Usuario sesionActual = null;
@@ -21,7 +20,7 @@ public class AuthService {
         System.out.println(Colores.BRIGHT_VERDE + "✔ Sesión cerrada." + Colores.RESET);
     }
 
-    // ─── Login ─────────────────────────────────────────────────────────────
+    //Login
     public static boolean login() {
         ConsolaUtils.titulo("INICIAR SESIÓN");
 

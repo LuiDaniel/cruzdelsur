@@ -1,0 +1,30 @@
+════════════════════════════════════════════════════
+                  CRUZ DEL SUR
+            El Placer de Viajar en Bus!
+         TRANSPORTES CRUZ DEL SUR S.A.C.
+RUC: 20100227461
+BOLETA DE VENTA ELECTRÓNICA
+────────────────────────────────────────────────────
+DATOS DEL CLIENTE
+ID Usuario : U003
+NOMBRE     : Luis Daniel Quecara Machaca
+CORREO     : daniel@gmail.com
+
+DETALLE DEL VIAJE
+SERVICIO   : Transporte Terrestre
+RUTA       : Cusco → Lima
+BUS        : Confort Suite | Placa: JKL-004
+FECHA      : 2026-06-20 14:00
+RESERVA    : RES0001
+PAGO       : Yape
+
+────────────────────────────────────────────────────
+RESUMEN DE PAGO
+SUBTOTAL   : S/ 187.00
+IGV (18%)  : S/ 33.66
+DESCUENTO  : S/ 0.00
+
+ TOTAL A PAGAR : S/ 220.66
+
+════════════════════════════════════════════════════
+          ¡Gracias por viajar con nosotros!

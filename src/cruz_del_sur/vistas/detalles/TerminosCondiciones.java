@@ -16,6 +16,7 @@ public class TerminosCondiciones {
         System.out.println(Colores.AMARILLO + "7." + Colores.RESET + " T&C Promoción: Arequipa desde S/99");
         System.out.println(Colores.AMARILLO + "0." + Colores.RESET + " Volver");
         System.out.print("Elige una opción: ");
+        //6
         int op = ConsolaUtils.leerOpcion(0, 7);
         mostrarDetalle(op);
     }

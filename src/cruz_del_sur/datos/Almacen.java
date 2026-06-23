@@ -14,7 +14,7 @@ import java.util.LinkedHashSet;
 public class Almacen {
 
     // ─── Colecciones ───────────────────────────────────────────────────────
-    public static LinkedHashSet<Usuario>  usuarios  = new LinkedHashSet<>();
+    public static LinkedHashSet<Usuario>  usuarios  = new LinkedHashSet<>(); //eS UNA LISTA DE USUASRIOS, USAMOS HASH PARA ....
     public static ArrayList<Ruta>         rutas     = new ArrayList<>();
     public static ArrayList<Bus>          buses     = new ArrayList<>();
     public static ArrayList<Viaje>        viajes    = new ArrayList<>();
@@ -42,7 +42,7 @@ public class Almacen {
         inicializarViajes();
     }
 
-    private static void inicializarUsuarios() {
+    private static void inicializarUsuarios() { //Usuarios por defecto para pruebas
         usuarios.add(new Usuario(generarIdUsuario(), "Administrador", "admin@cruzdelsur.com", "admin123", RolEnum.ADMIN));
         usuarios.add(new Usuario(generarIdUsuario(), "Luis Daniel",   "luis@gmail.com",        "1234",     RolEnum.CLIENTE));
     }

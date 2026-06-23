@@ -4,8 +4,7 @@ import java.util.regex.Pattern;
 
 public class Usuario {
 
-    private static final Pattern EMAIL_PATTERN =
-        Pattern.compile("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    private static final Pattern EMAIL_PATTERN = Pattern.compile("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
 
     private String id;
     private String nombre;

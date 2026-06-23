@@ -6,6 +6,9 @@ import cruz_del_sur.modelos.*;
 import cruz_del_sur.utils.ConsolaUtils;
 import cruz_del_sur.vistas.detalles.Colores;
 
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.PrintWriter;
 import java.time.LocalDate;
 import java.util.InputMismatchException;
 import java.util.Scanner;
@@ -45,6 +48,7 @@ public class ReservaService {
         Almacen.boletas.add(boleta);
 
         imprimirBoleta(boleta);
+        exportarBoleta(boleta);
     }
 
     // ─── Ver mis reservas ─────────────────────────────────────────────────
@@ -218,6 +222,56 @@ public class ReservaService {
         System.out.println(Colores.BRIGHT_VERDE + "         ¡Gracias por viajar con nosotros!" + Colores.RESET);
         System.out.println();
     }
+
+    // ─── Exportar boleta ──────────────────────────────────────────────────
+    public static void exportarBoleta(Boleta boleta) {
+    Reserva res = boleta.getReserva();
+    Usuario usu = res.getUsuario();
+    Viaje via = res.getViaje();
+    
+    // Nombre del archivo
+    String nombreArchivo = "boleta_" + res.getId() + ".txt";
+
+    // Usamos PrintWriter
+    try (PrintWriter writer = new PrintWriter(new FileWriter(nombreArchivo))) {
+        
+        writer.println("════════════════════════════════════════════════════");
+        writer.println("                  CRUZ DEL SUR");
+        writer.println("            El Placer de Viajar en Bus!");
+        writer.println("         TRANSPORTES CRUZ DEL SUR S.A.C.");
+        writer.println("RUC: 20100227461");
+        writer.println("BOLETA DE VENTA ELECTRÓNICA");
+        writer.println("────────────────────────────────────────────────────");
+        writer.println("DATOS DEL CLIENTE");
+        writer.println("ID Usuario : " + usu.getId());
+        writer.println("NOMBRE     : " + usu.getNombre());
+        writer.println("CORREO     : " + usu.getEmail());
+        writer.println();
+        writer.println("DETALLE DEL VIAJE");
+        writer.println("SERVICIO   : Transporte Terrestre");
+        writer.println("RUTA       : " + via.getRuta().getOrigen() + " → " + via.getRuta().getDestino());
+        writer.println("BUS        : " + via.getBus().getNombreClase() + " | Placa: " + via.getBus().getPlaca());
+        writer.println("FECHA      : " + via.getFechaSalida() + " " + via.getHoraPartida());
+        writer.println("RESERVA    : " + res.getId());
+        writer.println("PAGO       : " + boleta.getMetodoPago());
+        writer.println();
+        writer.println("────────────────────────────────────────────────────");
+        writer.println("RESUMEN DE PAGO");
+        writer.printf("SUBTOTAL   : S/ %.2f%n", boleta.getPrecio());
+        writer.printf("IGV (18%%)  : S/ %.2f%n", boleta.getIgv());
+        writer.printf("DESCUENTO  : S/ %.2f%n", boleta.getDescuento());
+        writer.println();
+        writer.println(" TOTAL A PAGAR : S/ " + String.format("%.2f", boleta.getTotal()));
+        writer.println();
+        writer.println("════════════════════════════════════════════════════");
+        writer.println("          ¡Gracias por viajar con nosotros!");
+        
+        System.out.println("Archivo generado correctamente: " + nombreArchivo);
+        
+    } catch (IOException e) {
+        System.err.println("Error al generar el archivo: " + e.getMessage());
+    }
+}
 
     // ─── Helper ───────────────────────────────────────────────────────────
     private static String estadoColor(EstadoEnum e) {

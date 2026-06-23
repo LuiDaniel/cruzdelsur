@@ -14,7 +14,12 @@ public class ConsolaUtils {
     public static Scanner getSc() { return sc; }
 
     /** Lee un entero válido dentro del rango [min, max]. */
-    public static int leerOpcion(int min, int max) {
+    // 1. iniciar sesion
+    // 2. registrarse
+    // 1
+    // leerOpcion(1,2)
+    // 
+    public static int leerOpcion(int min, int max) { 
         int opcion = 0;
         boolean valido = false;
         while (!valido) {
@@ -38,8 +43,8 @@ public class ConsolaUtils {
     public static String leerTexto(String prompt) {
         String valor = "";
         while (valor.isEmpty()) {
-            System.out.print(prompt);
-            valor = sc.nextLine().trim();
+            System.out.print(prompt); 
+            valor = sc.nextLine().trim(); 
             if (valor.isEmpty()) System.out.println(Colores.ROJO + "Este campo no puede estar vacío." + Colores.RESET);
         }
         return valor;
